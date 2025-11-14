@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Nombre Más Largo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffcce4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #ff80ab;
+        }
+
+        h1 {
+            color: deeppink;
+            margin-bottom: 1.8rem;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px #f48fb1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #388e3c;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f48fb1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #d81b60;
+            box-shadow: 0 0 8px rgba(216, 27, 96, 0.4);
+            outline: none;
+        }
+
+        .submit-button {
+            background: linear-gradient(90deg, #e91e63 0%, #ff80ab 100%);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.1s ease;
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 5px 10px rgba(233, 30, 99, 0.3);
+        }
+
+        .submit-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .aprobado {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+
+        .reprobado {
+            background-color: #fce4ec;
+            color: #c2185b;
+            border: 2px solid #e91e63;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #d81b60;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+            color: #880e4f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <form id="formularioNombres">
+            <div class="form-group">
+                <label for="nombre1">Nombre 1:</label>
+                <input type="text" id="nombre1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre2">Nombre 2:</label>
+                <input type="text" id="nombre2" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre3">Nombre 3:</label>
+                <input type="text" id="nombre3" required>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Enviar y Comparar
+            </button>
+        </form>
+
+        <div id="resultado" style="display: none;">
+        </div>
+
+        <a href="{{ url_for('Ej') }}" class="back-link">← Volver al Menú Principal</a>
+    </div>
+
+    <script>
+        document.getElementById('formularioNombres').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nombre1 = document.getElementById('nombre1').value.trim();
+            const nombre2 = document.getElementById('nombre2').value.trim();
+            const nombre3 = document.getElementById('nombre3').value.trim();
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (!nombre1 || !nombre2 || !nombre3) {
+                resultadoDiv.style.display = 'block';
+                resultadoDiv.className = 'reprobado';
+                resultadoDiv.innerHTML = `<strong>¡Error de Validación!</strong><p>Por favor, ingrese los tres nombres.</p>`;
+                return;
+            }
+
+            const nombres = [
+                { nombre: nombre1, longitud: nombre1.length },
+                { nombre: nombre2, longitud: nombre2.length },
+                { nombre: nombre3, longitud: nombre3.length }
+            ];
+
+            let nombreMasLargo = nombres.reduce((max, actual) => {
+                return (actual.longitud > max.longitud) ? actual : max;
+            }, nombres[0]);
+
+            resultadoDiv.className = 'aprobado';
+            resultadoDiv.style.display = 'block';
+
+            resultadoDiv.innerHTML = `
+                <p>El nombre con mayor cantidad de caracteres es:</p>
+                <p style="font-size: 1.5em; font-weight: bold; color: #d81b60;">${nombreMasLargo.nombre}</p>
+                <hr style="border-color: #4caf50; margin: 10px 0;">
+                <p><strong>Cantidad de caracteres:</strong> ${nombreMasLargo.longitud}</p>
+            `;
+        });
+    </script>
+</body>
+</html>

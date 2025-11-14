@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación 3 - Menú Principal</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffcce4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            max-width: 300px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            border: 2px solid #ff80ab;
+        }
+
+        h1 {
+            color: deeppink;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px #f48fb1;
+        }
+
+        .pink-button {
+            background: linear-gradient(90deg, #e91e63 0%, #ff80ab 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 5px 10px rgba(233, 30, 99, 0.3);
+            width: 100%;
+        }
+
+        .pink-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 12px rgba(233, 30, 99, 0.4);
+        }
+
+        .pink-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 10px rgba(233, 30, 99, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <button class="pink-button" onclick="redirigir('{{ url_for('ejercicio_1') }}')">
+            Ejercicio 1
+        </button>
+
+        <button class="pink-button" onclick="redirigir('{{ url_for('ejercicio_2') }}')">
+            Ejercicio 2
+        </button>
+    </div>
+
+    <script>
+        function redirigir(pagina) {
+            window.location.href = pagina;
+        }
+    </script>
+</body>
+</html>
